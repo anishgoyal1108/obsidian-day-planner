@@ -1,3 +1,14 @@
+## About this fork
+
+The events in my calendar feed carry a room and a description, but the Day
+Planner timeline only showed their titles. In this fork, hovering a calendar block
+shows the event's time, location and description, with HTML stripped out of the
+description. Upstream has an open request for showing event details in
+[#692](https://github.com/ivan-lednev/obsidian-day-planner/issues/692). Everything
+else is the same as Day Planner 0.35.1.
+
+<!-- screenshot: the timeline with the pointer over a calendar event and the tooltip showing its time, location and description -->
+
 <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; margin: 20px;">
   <div style="font-size: 0.9em;">
     <a href="https://github.com/ivan-lednev/obsidian-day-planner/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc">Vote on issues</a>
