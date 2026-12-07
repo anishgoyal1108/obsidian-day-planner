@@ -1,7 +1,9 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
 
+  import { settingsStore } from "../../global-store/settings";
   import type { RemoteTimeBlock } from "../../time-block-types";
+  import { getRemoteTimeBlockTooltip } from "../../util/remote-time-block-tooltip";
 
   const {
     timeBlock,
@@ -10,9 +12,12 @@
 
   const tentative = $derived(timeBlock.rsvpStatus === "TENTATIVE");
   const declined = $derived(timeBlock.rsvpStatus === "DECLINED");
+  const tooltip = $derived(
+    getRemoteTimeBlockTooltip(timeBlock, $settingsStore.timestampFormat),
+  );
 </script>
 
-<div class="remote-time-block-content">
+<div class="remote-time-block-content" title={tooltip}>
   <div
     style:--ribbon-color={timeBlock.calendar.color}
     class={["ribbon", { declined, tentative }]}
